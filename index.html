@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="game__header">
+      <p class="eyebrow">A tiny game of chance</p>
+      <h1>Rock <span>Paper</span> Scissors</h1>
+      <p class="subtitle">Make your move. First to five wins!</p>
+    </header>
+
+    <section class="scoreboard" aria-label="Score">
+      <div class="score">
+        <span class="score__label">You</span>
+        <span class="score__number" id="player-score" aria-live="polite">0</span>
+      </div>
+      <span class="scoreboard__divider" aria-hidden="true">:</span>
+      <div class="score">
+        <span class="score__label">Computer</span>
+        <span class="score__number" id="computer-score" aria-live="polite">0</span>
+      </div>
+    </section>
+
+    <section class="round" aria-live="polite" aria-atomic="true">
+      <div class="round__choices">
+        <div class="choice-display">
+          <span class="choice-display__label">Your move</span>
+          <span class="choice-display__icon" id="player-choice" aria-hidden="true">?</span>
+        </div>
+        <span class="round__versus" aria-hidden="true">VS</span>
+        <div class="choice-display">
+          <span class="choice-display__label">Computer</span>
+          <span class="choice-display__icon" id="computer-choice" aria-hidden="true">?</span>
+        </div>
+      </div>
+      <p class="round__message" id="result">Choose your move to start!</p>
+    </section>
+
+    <section class="moves" aria-label="Choose your move">
+      <button class="move-button" type="button" data-choice="rock">
+        <span class="move-button__icon" aria-hidden="true">✊</span>
+        <span>Rock</span>
+      </button>
+      <button class="move-button" type="button" data-choice="paper">
+        <span class="move-button__icon" aria-hidden="true">✋</span>
+        <span>Paper</span>
+      </button>
+      <button class="move-button" type="button" data-choice="scissors">
+        <span class="move-button__icon" aria-hidden="true">✌️</span>
+        <span>Scissors</span>
+      </button>
+    </section>
+
+    <section class="camera-panel" aria-label="Play using your camera">
+      <div class="camera-panel__heading">
+        <h2>Play with your camera</h2>
+        <p>Show a steady hand gesture to play. Your video stays on this device.</p>
+      </div>
+      <div class="camera-feed">
+        <video id="camera-video" autoplay muted playsinline aria-label="Live camera preview"></video>
+        <span class="camera-feed__placeholder" id="camera-placeholder">Camera is off</span>
+      </div>
+      <div class="camera-controls">
+        <button class="camera-button" id="start-camera" type="button">Turn on camera</button>
+        <button class="camera-button camera-button--secondary" id="stop-camera" type="button" hidden>Turn off camera</button>
+      </div>
+      <p class="camera-status" id="camera-status" role="status" aria-live="polite">Camera is off. You can still play with the buttons above.</p>
+    </section>
+
+    <button class="reset-button" id="reset" type="button">Start a new game</button>
+    <p class="game__hint" id="game-hint">Pick a move and see what the computer chooses.</p>
+  </main>
+</body>
+</html>
